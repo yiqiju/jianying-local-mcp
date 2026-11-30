@@ -38,7 +38,7 @@ Spec (JSON), times in seconds:
 Shot keys: images take "duration"; videos take "in"/"out" (source seconds) and "speed".
 "zoom" = slow 1.0 -> 1.08 push-in (images), "scale" = static zoom-in crop.
 Caption keys: "start" (timeline) or "shot"+"offset"; "duration" or "to_end";
-optional "size" (48), "y" (-0.8), "color", "bold", "track" ("Title"; use another
+optional "size" (48), "y" (-0.8), "color", "bold", "letter_spacing", "track" ("Title"; use another
 track name for captions that overlap in time).
 """
 import json
@@ -127,8 +127,9 @@ def build(spec, verify=False):
             media_len, _, src_fps = probe(path)
             if s1 > media_len + 0.005:
                 sys.exit(f"{cid}: out {s1} is past the end of {path} ({media_len:.2f}s)")
-            if src_fps > fps + 1:
-                warnings.append(f"{cid}: source is {src_fps:.0f} fps but the timeline is {fps}")
+            if src_fps >= 50 > fps:
+                warnings.append(f"{cid}: source is {src_fps:.0f} fps; a 60 fps timeline would keep "
+                                f"its motion smoother than {fps}")
         starts[cid] = t
         clip = {"id": cid, "kind": "image" if image else "video", "track": "V1",
                 "start": sec(t), "duration": sec(d), "path": path, "display_name": name}
@@ -181,6 +182,8 @@ def build(spec, verify=False):
         dur = (total - start - 0.3) if cap.get("to_end") else cap["duration"]
         fade = min(0.6, dur / 3)
         style = dict(SHADOW, **({"bold": True} if cap.get("bold") else {}))
+        if "letter_spacing" in cap:
+            style["letter_spacing"] = cap["letter_spacing"]
         clips.append({"id": cap.get("id", f"caption{n + 1}"), "kind": "text",
                       "track": cap.get("track", "Title"), "start": round(start, 4),
                       "duration": round(dur, 4), "text": cap["text"],

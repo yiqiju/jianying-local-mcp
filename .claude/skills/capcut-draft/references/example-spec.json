@@ -176,7 +176,8 @@
    "duration": 4.5,
    "size": 120,
    "y": 0.12,
-   "bold": true
+   "bold": true,
+   "letter_spacing": 4
   },
   {
    "id": "subtitle",
