@@ -84,6 +84,47 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual(_check.call_count, 2)
 
     @patch("jianying_local_mcp.publishing._ensure_app_closed")
+    def test_version_markers_are_copied_from_app_authored_draft(self, _check):
+        platform = {"app_id": 359289, "app_source": "cc", "app_version": "9.9.0", "os": "mac",
+                    "os_version": "27.2.1", "device_id": "d", "hard_disk_id": "h", "mac_address": "m"}
+        native = self.root / "Existing"
+        native.mkdir()
+        (native / "draft_info.json").write_text(json.dumps({
+            "version": 360000, "new_version": "195.0.0", "platform": platform,
+            "last_modified_platform": platform, "tracks": [{"id": "do-not-copy"}]}))
+        managed = self.root / "Old managed"
+        managed.mkdir()
+        (managed / MANIFEST).write_text("{}")
+        (managed / "draft_info.json").write_text(json.dumps({"platform": {"app_version": "1.0"}}))
+        (self.root / "Encrypted").mkdir()
+        (self.root / "Encrypted" / "draft_info.json").write_bytes(b"\x00binary")
+        result = self.publish()
+        info = json.loads((self.root / "New test" / "draft_info.json").read_text())
+        self.assertEqual(result["version_markers_from"], "Existing")
+        self.assertEqual(info["platform"], platform)
+        self.assertEqual(info["last_modified_platform"], platform)
+        self.assertEqual(info["new_version"], "195.0.0")
+        self.assertNotIn({"id": "do-not-copy"}, info["tracks"])
+
+    @patch("jianying_local_mcp.publishing._ensure_app_closed")
+    def test_version_markers_fall_back_to_recycle_bin(self, _check):
+        trashed = self.root / ".recycle_bin" / "Trashed"
+        trashed.mkdir(parents=True)
+        platform = {"app_source": "cc", "app_version": "9.9.0"}
+        (trashed / "draft_info.json").write_text(json.dumps({"platform": platform, "new_version": "195.0.0"}))
+        result = self.publish()
+        info = json.loads((self.root / "New test" / "draft_info.json").read_text())
+        self.assertEqual(result["version_markers_from"], ".recycle_bin/Trashed")
+        self.assertEqual(info["platform"], platform)
+
+    @patch("jianying_local_mcp.publishing._ensure_app_closed")
+    def test_without_app_draft_default_markers_are_kept(self, _check):
+        result = self.publish()
+        info = json.loads((self.root / "New test" / "draft_info.json").read_text())
+        self.assertIsNone(result["version_markers_from"])
+        self.assertEqual(info["platform"]["app_source"], "lv")
+
+    @patch("jianying_local_mcp.publishing._ensure_app_closed")
     def test_known_id_list_is_extended(self, _check):
         self.index["draft_ids"] = ["older-id"]
         self.write_index()
@@ -110,6 +151,7 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual({p.name for p in self.root.iterdir()}, {"root_meta_info.json"})
         for output in ("/Applications/JianyingPro.app/Contents/MacOS/JianyingPro\n",
                        "/Applications/VideoFusion-macOS.app/Contents/MacOS/VideoFusion-macOS\n",
+                       "/Applications/CapCut.app/Contents/MacOS/CapCut\n",
                        "/Applications/VideoFusion-macOS.app/Contents/Frameworks/VideoFusion-macOS.app/Contents/MacOS/VideoFusion-macOS\n",
                        ""):
             with patch("jianying_local_mcp.publishing.subprocess.run", return_value=subprocess.CompletedProcess([], 0, output, "")):

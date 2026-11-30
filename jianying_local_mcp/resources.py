@@ -52,6 +52,9 @@ _CATALOG = (
 def _cache_path(cache_root: str | Path | None) -> Path:
     if cache_root is None:
         raw = Path.home() / "Movies/JianyingPro/User Data/Cache/effect"
+        capcut_raw = Path.home() / "Movies/CapCut/User Data/Cache/effect"
+        if not raw.is_dir() and capcut_raw.is_dir():
+            raw = capcut_raw
     elif isinstance(cache_root, (str, Path)):
         raw = Path(cache_root).expanduser()
     else:

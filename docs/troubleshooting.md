@@ -14,6 +14,10 @@
 
 `create_draft` 只生成 MCP 管理目录中的自包含工程。需要在退出剪映后使用 `publish_draft` 发布到真实原生草稿根目录。发布仅新建原生项目，不会启动应用或导出视频。确认 `draft_root` 中有可识别的首页索引。
 
+## CapCut 提示 “from an unusual path”，无法打开草稿
+
+这是草稿的版本标记与已安装的 CapCut 不符，不是文件位置问题。查看发布结果的 `version_markers_from`：为 `null` 时，草稿根目录中没有可复制标记的 CapCut 草稿。先在 CapCut 中新建并保存一个空工程，完全退出 CapCut，在 CapCut 中删除旧草稿后重新发布。详见[兼容性说明](compatibility.md#capcut-国际版mac)。
+
 ## 旧脚本找不到返回结果里的 plan
 
 v0.3 默认简要返回。编辑工具传 `include_plan=true` 获取完整计划；已保存工程用 `read_managed_project` 的 `view=full`。需要片段ID时使用 `view=clips`，支持 `offset`、`limit` 和 `track`。
