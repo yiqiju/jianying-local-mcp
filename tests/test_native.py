@@ -110,6 +110,8 @@ class NativeDraftTests(unittest.TestCase):
         self.assertEqual(files["draft_meta_info.json"]["tm_duration"], 9_000_000)
         self.assertEqual(next(m for m in info["materials"]["videos"] if m["type"] == "video")["duration"], 20_000_000)
         self.assertEqual(info["materials"]["audios"][0]["duration"], 40_000_000)
+        # "extract_music" trips CapCut's Pro "Extract audio" export gate.
+        self.assertEqual({m["type"] for m in info["materials"]["audios"]}, {"local_music"})
 
     def test_media_display_names_are_independent_for_repeated_source_files(self):
         for kind in ("video", "image", "audio"):

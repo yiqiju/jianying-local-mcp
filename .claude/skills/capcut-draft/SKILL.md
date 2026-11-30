@@ -134,13 +134,11 @@ transitions generally aren't an option.
 
 ## Other CapCut notes
 
-- **Known issue: music can block export in CapCut International.** The draft writer
-  (`jianying_local_mcp/native.py`) tags every audio file as `extract_music`, the type CapCut uses
-  for audio pulled out of a video. CapCut International counts that as the Pro "Extract audio"
-  feature and refuses to export without Pro. The type CapCut writes for an imported audio file
-  hasn't been confirmed yet. Warn the user before they export. Until the writer is fixed, the
-  workaround is to delete the music track in CapCut and import the audio file again there.
-  Check that the old track is gone, not just muted.
+- **"Extract audio" Pro prompt on export.** Audio must be tagged `local_music`, which the draft
+  writer now does. `extract_music` means audio pulled out of a video, and CapCut International
+  blocks export of it without Pro. Drafts built before this fix can be repaired with CapCut
+  quit: set `materials.audios[].type` to `local_music` in the draft's `draft_info.json` and in
+  every `Timelines/*/draft_info.json`. Back the files up first.
 
 - If CapCut says a draft is "from an unusual path", the version markers are stale.
   `publish_draft` copies them from the newest app-made draft in the store
