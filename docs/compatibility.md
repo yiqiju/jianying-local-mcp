@@ -13,7 +13,22 @@ Jianying Local MCP 是第三方本地草稿生成器，不是剪映官方 API。
 | MCP 传输 | stdio；客户端需自行配置服务的启动命令 |
 | 原生应用目标 | macOS 上的剪映专业版；已有历史样片在应用版本 11.4.0 验证 |
 
-这里的 **11.4.0 是剪映专业版的版本号，不是 macOS 版本号**。Python 依赖能够安装，并不意味着相应系统上的剪映或 CapCut 已获验证。Windows 剪映、CapCut 国际版和其他 Mac 应用版本没有通用兼容保证。
+这里的 **11.4.0 是剪映专业版的版本号，不是 macOS 版本号**。Python 依赖能够安装，并不意味着相应系统上的剪映或 CapCut 已获验证。Windows 剪映和其他 Mac 应用版本没有通用兼容保证；Mac 版 CapCut 国际版的支持范围见下一节。
+
+## CapCut 国际版（Mac）
+
+在 Mac 版 CapCut 9.9.0 上，已验证一个只含文字片段的 3 秒草稿可发布并在应用中打开。视频、图片、音频片段和原生效果尚未在 CapCut 中验收。
+
+| 项目 | CapCut 行为 |
+|---|---|
+| 草稿根目录 | `~/Movies/CapCut/User Data/Projects/com.lveditor.draft`；发布时把它作为 `draft_root` 传入 |
+| 环境检查与效果缓存 | 剪映目录不存在时，自动改用 CapCut 的草稿根目录和 `~/Movies/CapCut/User Data/Cache/effect` |
+| 发布前检查 | 识别 `CapCut` 进程；CapCut 未完全退出时拒绝发布 |
+| 版本标记 | 发布时从草稿根目录中最新一个由应用自己创建的明文草稿复制 `version`、`new_version`、`platform`、`last_modified_platform` 等标记；根目录没有时再查应用回收站 `.recycle_bin`。结果字段 `version_markers_from` 记录来源草稿 |
+
+版本标记与已安装应用不符时，CapCut 会在首页列出草稿，但打开时提示“Current project is from an unusual path and cannot be used currently”。这个提示与文件位置无关。生成器默认写入剪映 11.4.0 的标记（`app_source: "lv"`），CapCut 自己写入的是 `app_source: "cc"`。因此草稿根目录（或回收站）中至少要有一个由 CapCut 创建的草稿；没有时 `version_markers_from` 为 `null`，草稿仍使用剪映标记，CapCut 很可能拒绝打开。同样的复制逻辑也适用于剪映：已安装的剪映版本较新时，新草稿会使用该版本的标记。
+
+尚未处理：视频和图片材质的 `local_material_id` 仍为空。据其他工具的报告，CapCut 9.3 及以上可能因此把素材显示为缺失。
 
 ## 已验证到哪一步
 

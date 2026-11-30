@@ -116,7 +116,7 @@ def _ensure_app_closed() -> None:
         raise RuntimeError("Could not verify that Jianying is closed; publication refused") from exc
     if not result.stdout.strip():
         raise RuntimeError("Empty process inspection; publication refused")
-    main_names = {"jianyingpro", "jianying", "videofusion-macos", "剪映专业版", "剪映"}
+    main_names = {"jianyingpro", "jianying", "videofusion-macos", "剪映专业版", "剪映", "capcut"}
     if any(Path(line.strip()).name.casefold() in main_names for line in result.stdout.splitlines()):
         raise RuntimeError("Jianying is running; fully quit the app before publishing")
 
@@ -131,6 +131,58 @@ def _check_available(root: Path, target: Path, data: dict, name: str, draft_id: 
                 or entry["draft_id"].casefold() == draft_id.casefold()
                 or (entry["draft_fold_path"] and Path(entry["draft_fold_path"]).absolute() == target)):
             raise ValueError("Native index already contains this project name, path, or ID")
+
+
+# Version markers the app checks on open. A draft whose markers do not match
+# the installed build (e.g. Jianying 11.4.0 markers in CapCut 9.x) is listed
+# but refused as "from an unusual path", so copy them from an app-authored
+# draft in the same store.
+_MARKERS = ("version", "new_version", "platform", "last_modified_platform", "color_space",
+            "render_index_track_mode_on", "free_render_index_mode_on", "source")
+
+
+def _store_markers(root: Path) -> tuple[dict, str | None]:
+    """Return markers from the newest plaintext draft the app itself wrote.
+
+    Live drafts win; drafts in the app's recycle bin are a fallback, since a
+    trashed draft still carries the installed build's markers.
+    """
+    for folder, label in ((root, ""), (root / ".recycle_bin", ".recycle_bin/")):
+        if folder.is_symlink():
+            continue
+        markers, name = _newest_markers(folder)
+        if name is not None:
+            return markers, label + name
+    return {}, None
+
+
+def _newest_markers(folder: Path) -> tuple[dict, str | None]:
+    best: tuple[int, dict, str] | None = None
+    try:
+        children = list(folder.iterdir())
+    except OSError:
+        return {}, None
+    for child in children:
+        if child.name.startswith(".") or child.is_symlink() or not child.is_dir():
+            continue
+        if (child / MANIFEST).exists():
+            continue  # written by this tool, not the app
+        info_path = child / "draft_info.json"
+        try:
+            if info_path.is_symlink() or info_path.stat().st_size > MAX_JSON:
+                continue
+            info = json.loads(info_path.read_bytes())
+            mtime = info_path.stat().st_mtime_ns
+        except (OSError, ValueError):
+            continue  # missing, encrypted or unreadable
+        platform = info.get("platform") if isinstance(info, dict) else None
+        if not isinstance(platform, dict) or not platform.get("app_version"):
+            continue
+        if best is None or mtime > best[0]:
+            best = (mtime, info, child.name)
+    if best is None:
+        return {}, None
+    return {key: deepcopy(best[1][key]) for key in _MARKERS if key in best[1]}, best[2]
 
 
 def _collect_media(plan: dict, source_dir: Path, target: Path) -> tuple[list[tuple[Path, str]], int]:
@@ -218,6 +270,8 @@ def publish_project(store: ProjectStore, name: str, draft_root: str, dry_run: bo
     source_dir = store.workspace / name
     copies, total = _collect_media(plan, source_dir, target)
     files = build_native(plan, target)
+    markers, marker_source = _store_markers(root)
+    files["draft_info.json"].update(markers)
     now = datetime.now(timezone.utc)
     now_us = int(now.timestamp() * 1_000_000)
     files["draft_meta_info.json"].update(
@@ -241,6 +295,7 @@ def publish_project(store: ProjectStore, name: str, draft_root: str, dry_run: bo
         "summary": summarize(plan), "native_project_dir": str(target), "draft_id": draft_id,
         "media_files": len(copies), "media_bytes": total, "index_sha256_before": original_sha,
         "draft_ids_action": ids_action, "native_app_verified": False,
+        "version_markers_from": marker_source,
         "publication_mode": "one_way_new_project", "requires_app_closed": True,
         "note": "Native edits after publication are not synchronized back to the managed revision.",
     }

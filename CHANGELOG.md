@@ -4,6 +4,13 @@
 
 ## 未发布
 
+### CapCut 国际版支持 — 2026-11-29
+
+- `publish_draft` 从草稿根目录中最新的应用创建草稿复制版本标记（`version`、`new_version`、`platform`、`last_modified_platform` 等），根目录没有时查应用回收站；结果新增 `version_markers_from`。修复 CapCut 打开已发布草稿时提示 “from an unusual path” 的问题。
+- 发布前检查识别 `CapCut` 进程，CapCut 运行时拒绝发布。
+- 环境检查和效果缓存在剪映目录不存在时改用 CapCut 目录。
+- 原生验证：Mac 版 CapCut 9.9.0 打开了一个 3 秒文字草稿。媒体片段和效果尚未在 CapCut 中验收。完整回归：378 项测试、60 个子测试通过。
+
 ### 修复 — 2026-09-18
 
 - 补齐全部 22 个工具的 `idempotentHint`：8 个只读工具设为 `true`，14 个可能写入工程或媒体的工具设为 `false`。四项行为标记均显式给出，不改变工具功能或权限。

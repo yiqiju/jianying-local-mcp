@@ -377,6 +377,9 @@ def environment_status() -> dict:
             except (OSError, ValueError):
                 continue
     root = Path.home() / "Movies/JianyingPro/User Data/Projects/com.lveditor.draft"
+    capcut_root = Path.home() / "Movies/CapCut/User Data/Projects/com.lveditor.draft"
+    if not root.is_dir() and capcut_root.is_dir():
+        root = capcut_root
     return {"version": __version__, "apps_in_standard_locations": apps, "draft_root_exists": root.is_dir(),
             "draft_root": str(root), "transport": "stdio", "network_uploads": False,
             "native_app_verified": False, "supports": ["local_media_metadata", "plaintext_draft_inspection", "new_drafts",
