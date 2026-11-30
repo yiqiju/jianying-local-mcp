@@ -4,6 +4,12 @@
 
 ## 未发布
 
+### 修复：CapCut 导出被 Pro「提取音频」拦截 — 2026-11-29
+
+- 本地音频素材的 `type` 由 `extract_music` 改为 `local_music`。`extract_music` 表示从视频中提取的音频，CapCut 国际版将其视为 Pro「Extract audio」功能，未订阅时拒绝导出。
+- 原生验证：Mac 版 CapCut 9.9.0 中，将 176.8 秒草稿的音频类型改为 `local_music` 后导出成功。剪映中的表现尚未验证。新增断言；完整回归：378 项测试、60 个子测试通过。
+- 新增项目技能 `/capcut-draft`（`.claude/skills/capcut-draft/`）：素材审阅、镜头规划、不会变黑的叠化、60 fps、生成原创音乐、构建与发布。
+
 ### CapCut 国际版支持 — 2026-11-29
 
 - `publish_draft` 从草稿根目录中最新的应用创建草稿复制版本标记（`version`、`new_version`、`platform`、`last_modified_platform` 等），根目录没有时查应用回收站；结果新增 `version_markers_from`。修复 CapCut 打开已发布草稿时提示 “from an unusual path” 的问题。

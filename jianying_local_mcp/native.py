@@ -137,8 +137,11 @@ def _audio_material(clip: dict, material_id: str, duration: int) -> dict:
         "tone_platform tone_second_category_id tone_second_category_name "
         "tone_speaker tone_type video_id"
     ).split(), "")
+    # Imported audio files are "local_music". "extract_music" means audio pulled out of a
+    # video, which CapCut International counts as the Pro "Extract audio" feature and
+    # refuses to export without a subscription (confirmed in CapCut 9.9.0 on Mac).
     material.update({
-        "id": material_id, "type": "extract_music", "app_id": 0,
+        "id": material_id, "type": "local_music", "app_id": 0,
         "path": clip["path"], "name": clip.get("display_name", Path(clip["path"]).name),
         "duration": duration, "check_flag": 1, "source_platform": 0,
         "copyright_limit_type": "none", "is_ai_clone_tone": False,

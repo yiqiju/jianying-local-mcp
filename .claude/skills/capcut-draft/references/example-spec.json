@@ -1,0 +1,232 @@
+{
+ "name": "whistler-chill-v4",
+ "work_dir": "~/Movies/trip-edit/v4",
+ "fps": 60,
+ "width": 1920,
+ "height": 1080,
+ "dissolve": 0.4,
+ "end_fade": 1.5,
+ "shots": [
+  {
+   "id": "gondola",
+   "path": "~/Downloads/trip/PXL_20261128_160759852.jpg",
+   "name": "Blackcomb Gondola",
+   "duration": 7.0,
+   "zoom": true
+  },
+  {
+   "id": "selfie1",
+   "path": "~/Movies/trip-edit/chairlift-selfies-16x9.mp4",
+   "name": "Chairlift with sister",
+   "in": 0.0,
+   "out": 7.0,
+   "speed": 1
+  },
+  {
+   "id": "liftskis",
+   "path": "~/Movies/trip-edit/chairlift-selfies-16x9.mp4",
+   "name": "Skis over the trees",
+   "in": 8.5,
+   "out": 15.5,
+   "speed": 1
+  },
+  {
+   "id": "selfie2",
+   "path": "~/Movies/trip-edit/chairlift-selfies-16x9.mp4",
+   "name": "Chairlift selfie",
+   "in": 16.0,
+   "out": 23.0,
+   "speed": 1
+  },
+  {
+   "id": "summit",
+   "path": "~/Movies/trip-edit/summit-photos-16x9.jpg",
+   "name": "Summit photos",
+   "duration": 8.0,
+   "zoom": true
+  },
+  {
+   "id": "brother1",
+   "path": "~/Downloads/trip/GX010058_1795989354568.mp4",
+   "name": "Brother leads",
+   "in": 15.0,
+   "out": 20.5,
+   "speed": 0.6
+  },
+  {
+   "id": "both",
+   "path": "~/Downloads/trip/GX010058_1795989354568.mp4",
+   "name": "Brother and sister",
+   "in": 20.5,
+   "out": 27.5,
+   "speed": 0.75
+  },
+  {
+   "id": "sister1",
+   "path": "~/Downloads/trip/GX010058_1795989354568.mp4",
+   "name": "Sister and the snowmobile",
+   "in": 32.0,
+   "out": 38.0,
+   "speed": 0.75,
+   "scale": 1.2
+  },
+  {
+   "id": "sister2",
+   "path": "~/Downloads/trip/GX010058_1795989354568.mp4",
+   "name": "Sister by the lodge",
+   "in": 43.5,
+   "out": 48.5,
+   "speed": 0.6,
+   "scale": 1.2
+  },
+  {
+   "id": "brother2",
+   "path": "~/Downloads/trip/GX010058_1795989354568.mp4",
+   "name": "Brother cruising",
+   "in": 74.0,
+   "out": 80.0,
+   "speed": 0.75
+  },
+  {
+   "id": "brother3",
+   "path": "~/Downloads/trip/GX010058_1795989354568.mp4",
+   "name": "Brother close-up",
+   "in": 86.0,
+   "out": 90.5,
+   "speed": 0.5
+  },
+  {
+   "id": "sunlift",
+   "path": "~/Downloads/trip/GX010062_1795991386686.mp4",
+   "name": "Sunrise lift ride",
+   "in": 3.0,
+   "out": 13.0,
+   "speed": 1
+  },
+  {
+   "id": "clouds",
+   "path": "~/Downloads/trip/GX010061_1795989548921.mp4",
+   "name": "Sea of clouds",
+   "in": 0.0,
+   "out": 5.5,
+   "speed": 0.5
+  },
+  {
+   "id": "passby",
+   "path": "~/Downloads/trip/GX010061_1795989548921.mp4",
+   "name": "Ski pass-by",
+   "in": 16.0,
+   "out": 22.0,
+   "speed": 0.5
+  },
+  {
+   "id": "board",
+   "path": "~/Downloads/trip/GX010061_1795989921196.mp4",
+   "name": "Snowboarder",
+   "in": 0.0,
+   "out": 6.75,
+   "speed": 0.75
+  },
+  {
+   "id": "closeski",
+   "path": "~/Downloads/trip/GX010061_1795989921196.mp4",
+   "name": "Close skier",
+   "in": 12.0,
+   "out": 17.0,
+   "speed": 0.5
+  },
+  {
+   "id": "glide",
+   "path": "~/Downloads/trip/GX010061_1795989741308.mp4",
+   "name": "Tree-lined glide",
+   "in": 30.0,
+   "out": 40.0,
+   "speed": 1
+  },
+  {
+   "id": "kidclose",
+   "path": "~/Downloads/trip/GX010061_1795989741308.mp4",
+   "name": "Kid close-up",
+   "in": 40.5,
+   "out": 43.3,
+   "speed": 0.4
+  },
+  {
+   "id": "follow",
+   "path": "~/Downloads/trip/GX010061_1795989921196.mp4",
+   "name": "Follow cam",
+   "in": 26.0,
+   "out": 36.0,
+   "speed": 1
+  },
+  {
+   "id": "valley",
+   "path": "~/Downloads/trip/GX010061_1795989548921.mp4",
+   "name": "Into the valley",
+   "in": 23.0,
+   "out": 29.0,
+   "speed": 0.6
+  }
+ ],
+ "captions": [
+  {
+   "id": "title",
+   "text": "Whistler",
+   "start": 0.5,
+   "duration": 4.5,
+   "size": 120,
+   "y": 0.12,
+   "bold": true,
+   "letter_spacing": 4
+  },
+  {
+   "id": "subtitle",
+   "text": "November 2026",
+   "start": 1.0,
+   "duration": 4.0,
+   "size": 44,
+   "y": -0.08,
+   "color": "#FFF4D6",
+   "track": "Subtitle"
+  },
+  {
+   "id": "cap_summit",
+   "text": "On top of the mountain",
+   "shot": "summit",
+   "offset": 0.8,
+   "duration": 4.0,
+   "y": -0.86
+  },
+  {
+   "id": "cap_kids",
+   "text": "Brother and sister",
+   "shot": "both",
+   "offset": 0.8,
+   "duration": 4.0,
+   "size": 52
+  },
+  {
+   "id": "cap_clouds",
+   "text": "Above the clouds",
+   "shot": "clouds",
+   "offset": 1.0,
+   "duration": 4.5,
+   "size": 56,
+   "y": -0.72
+  },
+  {
+   "id": "cap_end",
+   "text": "Until next season",
+   "shot": "valley",
+   "offset": 1.5,
+   "to_end": true,
+   "size": 84,
+   "y": 0.05,
+   "bold": true
+  }
+ ],
+ "music": {
+  "generate": true,
+  "volume": 0.9
+ }
+}
